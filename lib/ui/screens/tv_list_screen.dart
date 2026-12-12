@@ -98,8 +98,8 @@ class _TvListScreenState extends State<TvListScreen> {
 
       await _persistAndOpenRemote(device);
     } else {
-      // Challenge-response connection (Vizio)
-      _showVizioPairingDialog(candidate);
+      // Challenge-response connection (Vizio, Sony)
+      _showPairingDialog(candidate);
     }
   }
 
@@ -118,7 +118,7 @@ class _TvListScreenState extends State<TvListScreen> {
   }
 
   /// 4. Vizio PIN input handshake modal
-  Future<void> _showVizioPairingDialog(DiscoveredTvCandidate candidate) async {
+  Future<void> _showPairingDialog(DiscoveredTvCandidate candidate) async {
     final pairingManager = VizioPairingManager(
       ipAddress: candidate.ipAddress,
       port: candidate.port,

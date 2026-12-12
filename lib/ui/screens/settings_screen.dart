@@ -4,6 +4,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:open_beam/ui/screens/about_screen.dart';
 import 'package:open_beam/ui/theme_controller.dart';
 import 'package:open_beam/ui/widgets/app_bar.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 class SettingsScreen extends StatefulWidget {
   const SettingsScreen({super.key});
@@ -18,6 +19,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
   bool _lightMode = false;
   bool _hapticFeedback = true;
   bool _reverseRemoteOrder = false;
+  final Uri bugReportUrl = Uri.parse(
+    'https://github.com/Leeous/open_beam/issues/new',
+  );
 
   @override
   void initState() {
@@ -136,6 +140,16 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 'Remove cached TVs, preferences, and secure tokens.',
               ),
               onTap: _clearAllData,
+            ),
+            ListTile(
+              leading: Icon(Icons.bug_report),
+              title: Text('Report a bug'),
+              onTap: () async {
+                await launchUrl(
+                  bugReportUrl,
+                  mode: LaunchMode.externalApplication,
+                );
+              },
             ),
             ListTile(
               leading: Icon(Icons.info),

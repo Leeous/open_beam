@@ -45,6 +45,8 @@ class TvDiscoveryProber {
     final vizioCandidate = await _probeVizio(ip);
     if (vizioCandidate != null) return vizioCandidate;
 
+    // final sonyCandidate = await _probeSony(ip);
+
     return null;
   }
 
@@ -131,4 +133,16 @@ class TvDiscoveryProber {
 
     return null;
   }
+
+  // Future<DiscoveredTvCandidate> _probeSony(String ip) async {
+  //   try {
+  //     final res = await _httpService.sendRequest(
+  //       url: Uri.http(ip, '/sony/system'),
+  //       method: HttpMethod.get,
+  //       timeout: const Duration(seconds: 5)
+  //       );
+  //   }
+
+  //   return null;
+  // }
 }
